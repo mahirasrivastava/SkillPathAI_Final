@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/users/login",
+        `${API_BASE_URL}/api/users/login`,
         {
           email,
           password,

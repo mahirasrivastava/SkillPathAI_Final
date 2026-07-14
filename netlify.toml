@@ -1,0 +1,23 @@
+[build]
+  base = "SkillPath AI/Frontend/skillpath-ai"
+  command = "npm run build"
+  publish = "build"
+  functions = "../../Backend/netlify/functions"
+
+[functions]
+  external_node_modules = ["express", "serverless-http", "mongoose", "jsonwebtoken", "bcryptjs", "cors", "dotenv", "groq-sdk"]
+  node_bundler = "esbuild"
+
+# API calls go to the Netlify Function (Express backend). This must come
+# before the catch-all redirect below.
+[[redirects]]
+  force = true
+  from = "/api/*"
+  status = 200
+  to = "/.netlify/functions/api/:splat"
+
+# Everything else falls through to the React app (client-side routing).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

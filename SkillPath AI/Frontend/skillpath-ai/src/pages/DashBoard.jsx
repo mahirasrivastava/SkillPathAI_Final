@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./DashBoard.css";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 import { CheckCircle2, StickyNote, Sparkles, User } from "lucide-react";
 import AIChatWidget from "../components/AIChatWidget";
 import Footer from "./Footer";
@@ -47,7 +48,7 @@ export default function Dashboard() {
       const storedUser = JSON.parse(localStorage.getItem("user"));
       setUser(storedUser || {});
 
-      const res = await axios.get("http://localhost:3000/api/roadmap", {
+      const res = await axios.get(`${API_BASE_URL}/api/roadmap`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./AIRoadmap.css";
+import { API_BASE_URL } from "../config";
 import RoadmapCard from "../components/RoadmapCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Navbar from "../components/Navbar";
@@ -33,7 +34,7 @@ export default function AIRoadmap() {
       // STEP 1 : Generate AI Roadmap
       // ==========================
       const res = await axios.post(
-        "http://localhost:3000/api/ai/generate-roadmap",
+        `${API_BASE_URL}/api/ai/generate-roadmap`,
         {
           goal,
           level,
@@ -52,7 +53,7 @@ export default function AIRoadmap() {
       // STEP 2 : Save Roadmap
       // ==========================
       await axios.post(
-        "http://localhost:3000/api/roadmap",
+        `${API_BASE_URL}/api/roadmap`,
         {
           goal,
           skillLevel: level,

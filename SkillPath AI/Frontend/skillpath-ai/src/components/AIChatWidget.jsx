@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./AIChatWidget.css";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 
 export default function AIChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +46,7 @@ export default function AIChatWidget() {
       const token = localStorage.getItem("token");
 
       const res = await axios.post(
-        "http://localhost:3000/api/ai/chat",
+        `${API_BASE_URL}/api/ai/chat`,
         {
           message: userMessage,
         },

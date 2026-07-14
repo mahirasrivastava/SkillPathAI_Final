@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 import {
   Flame,
   StickyNote,
@@ -61,10 +62,10 @@ export default function Profile() {
       setNotesCount(loadNotes().length);
 
       const [profileRes, roadmapRes] = await Promise.allSettled([
-        axios.get("http://localhost:3000/api/profile", {
+        axios.get(`${API_BASE_URL}/api/profile`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        axios.get("http://localhost:3000/api/roadmap", {
+        axios.get(`${API_BASE_URL}/api/roadmap`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
